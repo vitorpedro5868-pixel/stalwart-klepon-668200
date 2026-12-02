@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FBZINX STORE • TODOS OS JOGOS POR R$ 5,00</title>
+<meta name="description" content="FBZINX STORE: 13 jogos por R$ 5,00 cada. Escolha, monte seu pedido e finalize pelo WhatsApp.">
+<meta name="theme-color" content="#6a00ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0b0a14;--panel:#16142a;--panel2:#1e1b38;--line:#2e2856;
+--purple:#a100ff;--violet:#6a00ff;--lilac:#c084fc;--green:#4ade80;--gold:#fbbf24;
+--text:#f5f3ff;--muted:#a59fc4;
+--display:'Russo One',Impact,'Arial Black',sans-serif;
+--body:'Outfit',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);padding-bottom:96px;overflow-x:hidden;
+background-image:radial-gradient(circle at 15% 0,rgba(161,0,255,.18),transparent 40%),radial-gradient(circle at 90% 30%,rgba(106,0,255,.12),transparent 35%)}
+button{font-family:inherit}
+a{color:inherit}
+
+/* ---------- TOP BAR ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:rgba(11,10,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--violet),var(--purple));display:grid;place-items:center;box-shadow:0 0 18px rgba(161,0,255,.55)}
+.logo-mark svg{width:20px;height:20px}
+.logo b{font-family:var(--display);font-size:18px;letter-spacing:1px}
+.logo b span{color:var(--lilac)}
+.nav{display:flex;gap:6px}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px}
+.nav a:hover{color:var(--text);background:var(--panel2)}
+@media (max-width:640px){.nav a:not(.nav-cta){display:none}}
+.nav-cta{background:var(--purple);color:#fff!important}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;padding:56px 18px 40px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#3b0080 0%,#6a00ff 45%,#a100ff 100%);clip-path:polygon(0 0,100% 0,100% 72%,0 100%);opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;clip-path:polygon(0 0,100% 0,100% 72%,0 100%);mask-image:linear-gradient(180deg,#000,transparent)}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr}}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.5px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6.4vw,70px);line-height:.95;margin:18px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.hero h1 em{font-style:normal;display:block;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 0 #3b0080}
+.hero h1 .price-big{display:inline-block;background:var(--green);color:#0b2a16;padding:2px 14px;border-radius:12px;transform:rotate(-2deg);text-shadow:none;margin-top:8px;box-shadow:0 6px 0 #15803d}
+.hero p.sub{font-size:18px;max-width:480px;opacity:.92;line-height:1.45}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(2px)}
+.btn-white{background:#fff;color:#3b0080;box-shadow:0 5px 0 #c4b5fd}
+.btn-green{background:#25D366;color:#fff;box-shadow:0 5px 0 #128c4a}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-gray{background:#2a2744;color:#fff}
+.hero-stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.hero-stats div{font-size:13px;color:rgba(255,255,255,.8)}
+.hero-stats b{display:block;font-family:var(--display);font-size:26px;color:#fff;font-weight:400}
+
+/* fan of covers */
+.cover-fan{position:relative;height:340px}
+.cover-fan img{position:absolute;width:170px;aspect-ratio:3/4;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.55);border:3px solid rgba(255,255,255,.9);left:50%;top:50%;opacity:0;animation:fan .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fan{from{opacity:0;transform:translate(-50%,-30%) rotate(0) scale(.8)}to{opacity:1;transform:var(--t)}}
+@media (max-width:860px){.cover-fan{height:250px}.cover-fan img{width:124px}}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:20px 18px;max-width:1100px;margin:0 auto}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:38px 0 16px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.6vw,32px);text-transform:uppercase;letter-spacing:.5px}
+.sec-head p{color:var(--muted);font-size:15px}
+
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-10px}
+@media (max-width:640px){.badges{grid-template-columns:1fr}}
+.badge{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px;display:flex;gap:14px;align-items:center}
+.badge .ico{font-size:26px;width:48px;height:48px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;flex:none}
+.badge b{color:var(--lilac);display:block;font-size:15px}
+.badge span{color:var(--muted);font-size:14px}
+
+/* combos / valores */
+.combos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.combos{grid-template-columns:repeat(2,1fr)}}
+.combo{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;transition:border-color .15s,transform .15s,background .15s;color:var(--text)}
+.combo:hover{border-color:var(--violet);transform:translateY(-3px)}
+.combo.active{border-color:var(--green);background:#13271d}
+.combo small{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px}
+.combo h3{font-family:var(--display);font-weight:400;color:var(--lilac);font-size:28px;margin:6px 0}
+.combo.active h3{color:var(--green)}
+.combo p{font-weight:800}
+.combo.best{border-color:var(--purple);background:linear-gradient(160deg,#2a1257,var(--panel))}
+.combo .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#0b2a16;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+
+/* catalog */
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+@media (max-width:460px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{position:relative;background:var(--panel);border-radius:16px;padding:10px;cursor:pointer;border:2px solid transparent;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;display:flex;flex-direction:column;opacity:0;animation:rise .5s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.card:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.card.selected{border-color:var(--purple);background:#24133f;box-shadow:0 0 0 4px rgba(161,0,255,.18)}
+.cover{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:3/4;background:#222}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .cover img{transform:scale(1.05)}
+.num{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);font-family:var(--display);font-size:13px;padding:3px 8px;border-radius:8px}
+.rate{position:absolute;top:8px;right:8px;background:var(--gold);color:#3a2500;font-weight:800;font-size:13px;padding:3px 8px;border-radius:8px}
+.check{position:absolute;inset:0;background:rgba(106,0,255,.45);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.check span{width:54px;height:54px;border-radius:50%;background:var(--green);color:#0b2a16;display:grid;place-items:center;font-size:28px;font-weight:800;transform:scale(.5);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.card.selected .check{opacity:1}
+.card.selected .check span{transform:scale(1)}
+.card h4{margin:10px 2px 4px;font-size:15px;line-height:1.25;font-weight:800;min-height:38px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:13px;color:var(--muted)}
+.meta .price{color:var(--green);font-weight:800;font-size:15px}
+.card .btn{width:100%;justify-content:center;padding:10px;font-size:14px;margin-top:auto}
+
+/* table */
+.table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:12px 14px;text-align:left;font-size:15px;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);background:var(--panel2);position:sticky;top:0}
+tbody tr{border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+tbody tr:hover{background:#1f1b3b}
+tbody tr.selected{background:#24133f}
+td.n{font-family:var(--display);color:var(--lilac)}
+td.g{display:flex;align-items:center;gap:10px;font-weight:600;white-space:normal;min-width:220px}
+td.g img{width:34px;height:45px;border-radius:6px;object-fit:cover;flex:none}
+td.p{color:var(--green);font-weight:800}
+td.c{width:44px;text-align:center}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:14px;font-weight:800;color:#0b2a16}
+tr.selected .box{background:var(--green);border-color:var(--green)}
+tfoot td{border-top:2px solid var(--line);font-weight:800;background:var(--panel2)}
+
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:640px){.totals{grid-template-columns:repeat(2,1fr)}}
+.totals div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.totals b{display:block;color:var(--text);font-size:18px;margin-top:2px}
+.totals .all b{color:var(--green)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px}
+.step b{font-family:var(--display);font-weight:400;font-size:28px;color:var(--purple);display:block}
+.step strong{display:block;margin:4px 0}
+.step span{color:var(--muted);font-size:14px}
+
+footer{text-align:center;padding:30px 18px;color:var(--muted);font-size:13px;line-height:1.6}
+footer b{font-family:var(--display);font-weight:400;color:var(--text);font-size:16px;letter-spacing:1px}
+
+/* cart */
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(22,20,42,.96);backdrop-filter:blur(10px);padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--violet);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.cart-info{display:flex;align-items:center;gap:12px}
+.cart-count{font-family:var(--display);background:var(--purple);min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.cart-count.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.cart-info small{display:block;color:var(--muted);font-size:13px}
+.cart-info b{font-size:20px;color:var(--green)}
+.cart-btns{display:flex;gap:8px}
+.cart .btn{padding:12px 16px}
+@media (max-width:560px){.cart-btns{width:100%}.cart-btns .btn-green{flex:1;justify-content:center}body{padding-bottom:150px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.cover-fan img{opacity:1}.cover-fan img{transform:var(--t)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<a class="logo" href="#topo"><span class="logo-mark"><svg viewBox="0 0 32 32"><path d="M18 3 7 18h7l-2 11 12-16h-7z" fill="#fff"/></svg></span><b>FBZINX <span>STORE</span></b></a>
+<nav class="nav">
+<a href="#valores">Valores</a>
+<a href="#jogos">Jogos</a>
+<a href="#tabela">Tabela</a>
+<a class="nav-cta" href="#" onclick="sendWhats();return false">📲 WhatsApp</a>
+</nav>
+</div>
+
+<header class="hero" id="topo">
+<div class="hero-inner">
+<div>
+<span class="tag"><i></i> PEDIDOS ABERTOS PELO WHATSAPP</span>
+<h1><em>Todos os jogos</em><span class="price-big">R$ 5,00</span></h1>
+<p class="sub">13 jogos pesados e clássicos, preço único. Escolha os seus, monte o pedido e finalize direto no WhatsApp.</p>
+<div class="hero-actions">
+<a class="btn btn-white" href="#jogos">🎮 Ver os jogos</a>
+<button class="btn btn-green" onclick="selectAll()">⚡ Levar os 13 por R$ 65</button>
+</div>
+<div class="hero-stats">
+<div><b>13</b>jogos</div>
+<div><b>R$ 5</b>cada</div>
+<div><b>⭐ 4,4</b>média</div>
+</div>
+</div>
+<div class="cover-fan" id="fan" aria-hidden="true"></div>
+</div>
+</header>
+
+<div class="section">
+<div class="badges">
+<div class="badge"><div class="ico">🎮</div><div><b>13 JOGOS</b><span>Escolha individualmente</span></div></div>
+<div class="badge"><div class="ico">💜</div><div><b>PREÇO ÚNICO</b><span>R$ 5,00 por jogo</span></div></div>
+<div class="badge"><div class="ico">📲</div><div><b>FÁCIL DE PEDIR</b><span>Lista pronta no WhatsApp</span></div></div>
+</div>
+
+<div class="sec-head" id="valores"><h2>💰 Valores totais</h2><p>Toque num combo para selecionar automaticamente.</p></div>
+<div class="combos">
+<button class="combo" data-qty="1"><small>R$ 5,00 CADA</small><h3>R$ 5,00</h3><p>1 JOGO</p></button>
+<button class="combo" data-qty="5"><small>R$ 5,00 CADA</small><h3>R$ 25,00</h3><p>5 JOGOS</p></button>
+<button class="combo" data-qty="10"><small>R$ 5,00 CADA</small><h3>R$ 50,00</h3><p>10 JOGOS</p></button>
+<button class="combo best" data-qty="13"><span class="ribbon">✅ CATÁLOGO COMPLETO</span><small>R$ 5,00 CADA</small><h3>R$ 65,00</h3><p>TODOS OS 13</p></button>
+</div>
+
+<div class="sec-head" id="jogos"><h2>🕹️ Jogos</h2>
+<div class="top-actions">
+<button class="btn btn-purple" onclick="selectAll()">＋ Selecionar todos</button>
+<button class="btn btn-gray" onclick="clearCart()">↺ Limpar</button>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+
+<div class="sec-head" id="tabela"><h2>📊 Tabela</h2><p>Valor: <b style="color:var(--green)">R$ 5,00 cada</b></p></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>#</th><th>Jogo</th><th>Tamanho</th><th>Avaliação</th><th>Preço unitário</th></tr></thead>
+<tbody id="tbody"></tbody>
+<tfoot><tr><td></td><td></td><td>Todos os 13 jogos</td><td></td><td></td><td style="color:var(--green)">R$ 65,00 ✅</td></tr></tfoot>
+</table>
+</div>
+<div class="totals">
+<div>1 jogo<b>R$ 5,00</b></div>
+<div>5 jogos<b>R$ 25,00</b></div>
+<div>10 jogos<b>R$ 50,00</b></div>
+<div class="all">Todos os 13<b>R$ 65,00 ✅</b></div>
+</div>
+
+<div class="sec-head"><h2>✨ Como comprar</h2></div>
+<div class="steps">
+<div class="step"><b>01</b><strong>Escolha</strong><span>Toque nas capas ou na tabela para selecionar os jogos.</span></div>
+<div class="step"><b>02</b><strong>Confira</strong><span>Veja a quantidade e o total na barra de baixo.</span></div>
+<div class="step"><b>03</b><strong>Envie</strong><span>O WhatsApp abre com a lista de jogos pronta.</span></div>
+</div>
+</div>
+
+<footer><b>FBZINX STORE</b><br>Todos os jogos em um só lugar.<br>Atendimento pelo WhatsApp.</footer>
+
+<div class="cart">
+<div class="cart-info"><span class="cart-count" id="countBadge">0</span><div><small id="count">Nenhum jogo selecionado</small><b id="total">R$ 0,00</b></div></div>
+<div class="cart-btns">
+<button class="btn btn-gray" onclick="clearCart()">Limpar</button>
+<button class="btn btn-green" onclick="sendWhats()">📲 Finalizar pelo WhatsApp</button>
+</div>
+</div>
+
+<script>
+const WHATSAPP="5535998078369";
+const PRICE=5;
+
+/* ================= JOGOS =================
+   Edite aqui nome, tamanho e avaliação.
+   Para usar uma foto de capa sua, coloque o arquivo na pasta "capas"
+   e preencha "capa", ex.: capa:"capas/gta-san-andreas.jpg".
+   Sem "capa", o site desenha uma capa automática com as cores do jogo. */
+const games=[
+{name:"God of War: Chains of Olympus",size:"1,7 GB",rating:"4,4",capa:"",art:{c1:"#2b0505",c2:"#8f1010",ac:"#f5c542",l1:"GOD OF WAR",l2:"CHAINS OF OLYMPUS",m:"chains"}},
+{name:"BLACK",size:"1,4 GB",rating:"4,2",capa:"",art:{c1:"#050505",c2:"#2a2a2a",ac:"#ff7a00",l1:"BLACK",l2:"",m:"scope"}},
+{name:"Little Nightmares",size:"1,2 GB",rating:"4,7",capa:"",art:{c1:"#0d0a06",c2:"#3a2c14",ac:"#ffd400",l1:"LITTLE",l2:"NIGHTMARES",m:"coat"}},
+{name:"Poppy Playtime – Chapter 1",size:"610 MB",rating:"4,6",capa:"",art:{c1:"#071a3d",c2:"#1f4fb8",ac:"#ff3355",l1:"POPPY",l2:"PLAYTIME • CH.1",m:"hands"}},
+{name:"Resident Evil 4",size:"2,2 GB",rating:"4,4",capa:"",art:{c1:"#050806",c2:"#24301f",ac:"#d61f1f",l1:"RESIDENT",l2:"EVIL 4",m:"moon"}},
+{name:"GTA 5 Mobile",size:"303 MB",rating:"4,5",capa:"",art:{c1:"#0b2a12",c2:"#2f8f3a",ac:"#ffb400",l1:"GTA V",l2:"MOBILE",m:"city"}},
+{name:"GTA: San Andreas",size:"1,8 GB",rating:"4,6",capa:"",art:{c1:"#3a0f2e",c2:"#ff6a2b",ac:"#ffe08a",l1:"GTA",l2:"SAN ANDREAS",m:"palms"}},
+{name:"INSIDE Mobile",size:"1,6 GB",rating:"3,9",capa:"",art:{c1:"#1a1c1f",c2:"#5b6168",ac:"#e3241b",l1:"INSIDE",l2:"",m:"inside"}},
+{name:"NBA 2K13",size:"864 MB",rating:"4,1",capa:"",art:{c1:"#061538",c2:"#173a9c",ac:"#ff6a1a",l1:"NBA",l2:"2K13",m:"ball"}},
+{name:"Red Dead Redemption",size:"3 GB",rating:"4,2",capa:"",art:{c1:"#2b0d05",c2:"#c2541b",ac:"#fff1d0",l1:"RED DEAD",l2:"REDEMPTION",m:"desert"}},
+{name:"Call of Duty: Black Ops 2",size:"33 GB",rating:"4,3",capa:"",art:{c1:"#0a0a0a",c2:"#3a2a10",ac:"#ff9a1f",l1:"CALL OF DUTY",l2:"BLACK OPS II",m:"ops"}},
+{name:"Hollow Knight",size:"1,4 GB",rating:"4,5",capa:"",art:{c1:"#050b1c",c2:"#1d3a6e",ac:"#e9f1ff",l1:"HOLLOW",l2:"KNIGHT",m:"mask"}},
+{name:"Mortal Kombat Unchained",size:"1,7 GB",rating:"4,4",capa:"",art:{c1:"#0d0800",c2:"#5a3600",ac:"#ffc21a",l1:"MORTAL",l2:"KOMBAT • UNCHAINED",m:"ring"}},
+];
+
+/* ---------- capa automática (SVG desenhado no próprio site) ---------- */
+function motif(m,ac){
+switch(m){
+case"chains":return`<circle cx="150" cy="150" r="90" fill="${ac}" opacity=".18"/><g fill="none" stroke="#d9d9d9" stroke-width="9" opacity=".9">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${40+i*44}" cy="${70+i*30}" rx="26" ry="15" transform="rotate(35 ${40+i*44} ${70+i*30})"/>`).join("")}</g><path d="M150 60 L170 200 L150 240 L130 200Z" fill="${ac}"/>`;
+case"scope":return`<g fill="none" stroke="${ac}" stroke-width="4"><circle cx="150" cy="150" r="80"/><circle cx="150" cy="150" r="40" opacity=".6"/><path d="M150 50v200M50 150h200"/></g><circle cx="150" cy="150" r="6" fill="${ac}"/><g fill="#000" stroke="#777" stroke-width="2"><circle cx="70" cy="90" r="7"/><circle cx="230" cy="220" r="9"/><circle cx="210" cy="70" r="5"/></g>`;
+case"coat":return`<rect x="180" y="40" width="70" height="170" fill="${ac}" opacity=".15"/><path d="M150 120 l-38 110 h76z" fill="${ac}"/><path d="M150 92 l-24 40 h48z" fill="${ac}"/><circle cx="150" cy="132" r="11" fill="#1a1205"/>`;
+case"hands":return`<circle cx="150" cy="140" r="70" fill="#fff" opacity=".08"/><g stroke="#cfd6e6" stroke-width="5" fill="none"><path d="M40 260 C 80 200, 90 180, 100 150"/><path d="M260 260 C 220 200, 210 180, 200 150"/></g><circle cx="100" cy="140" r="26" fill="#2b6bff"/><circle cx="200" cy="140" r="26" fill="${ac}"/><g fill="#fff" opacity=".9"><circle cx="150" cy="80" r="4"/><circle cx="60" cy="70" r="3"/><circle cx="240" cy="90" r="3"/></g>`;
+case"moon":return`<circle cx="190" cy="100" r="58" fill="${ac}" opacity=".85"/><g fill="#020302">${[30,80,120,210,250].map((x,i)=>`<path d="M${x} 260 L${x+6} ${150+i*12} L${x+12} 260Z"/><path d="M${x+6} ${180+i*10} l-20 -24 M${x+6} ${190+i*10} l18 -22" stroke="#020302" stroke-width="4"/>`).join("")}<rect x="0" y="245" width="300" height="60"/></g>`;
+case"city":return`<circle cx="220" cy="80" r="34" fill="${ac}" opacity=".9"/><g fill="#06180a">${[[10,150],[45,110],[80,170],[110,90],[150,130],[185,60],[220,140],[255,100]].map(([x,y])=>`<rect x="${x}" y="${y}" width="32" height="${300-y}"/>`).join("")}</g><g fill="${ac}" opacity=".6">${Array.from({length:18},(_,i)=>`<rect x="${52+(i%6)*36}" y="${130+Math.floor(i/6)*30}" width="5" height="7"/>`).join("")}</g>`;
+case"palms":return`<circle cx="150" cy="170" r="80" fill="${ac}" opacity=".9"/><g fill="#ff4d6d" opacity=".7"><rect x="60" y="170" width="180" height="6"/><rect x="72" y="188" width="156" height="6"/><rect x="90" y="206" width="120" height="6"/></g><g fill="#12030e"><path d="M60 260 Q66 190 58 140 l6 0 Q74 190 68 260Z"/><path d="M61 140 q-40 -10 -50 14 q25 -16 50 -8 q-28 6 -36 30 q24 -24 40 -26 q20 6 34 30 q-8 -26 -32 -32 q30 -10 48 4 q-14 -24 -54 -12Z"/><path d="M240 260 Q234 200 246 160 l6 0 Q242 200 248 260Z"/><path d="M248 160 q-36 -8 -46 14 q22 -14 46 -8 q24 -10 44 6 q-12 -22 -44 -12Z"/><rect y="250" width="300" height="60"/></g>`;
+case"inside":return`<rect y="200" width="300" height="100" fill="#0f1012"/><g fill="#0f1012" opacity=".7"><rect x="20" y="60" width="16" height="140"/><rect x="250" y="40" width="22" height="160"/></g><rect x="146" y="180" width="9" height="20" fill="${ac}"/><circle cx="150.5" cy="175" r="5" fill="#ddd"/>`;
+case"ball":return`<circle cx="150" cy="150" r="78" fill="${ac}"/><g fill="none" stroke="#2a0d00" stroke-width="5"><circle cx="150" cy="150" r="78"/><path d="M72 150h156M150 72v156"/><path d="M95 95 Q130 150 95 205M205 95 Q170 150 205 205"/></g>`;
+case"desert":return`<circle cx="150" cy="150" r="70" fill="${ac}" opacity=".85"/><g fill="#1a0602"><path d="M0 230 Q80 200 150 225 T300 215 V300 H0Z"/><path d="M70 230 v-60 a8 8 0 0 1 16 0 v60Z M70 200 h-14 v-22 a6 6 0 0 1 12 0 v12 h2Z M86 192 h14 v-26 a6 6 0 0 0 -12 0 v14 h-2Z"/><path d="M200 215 l14 -40 l10 30 l6 -14 l12 24Z"/></g>`;
+case"ops":return`<g stroke="${ac}" stroke-width="2" fill="none" opacity=".55">${Array.from({length:12},(_,i)=>{const x=40+(i%4)*70+(Math.floor(i/4)%2)*35,y=60+Math.floor(i/4)*60;return`<path d="M${x} ${y-24}l21 12v24l-21 12l-21 -12v-24z"/>`}).join("")}</g><g fill="none" stroke="${ac}" stroke-width="5"><circle cx="150" cy="150" r="46"/><path d="M150 90v30M150 180v30M90 150h30M180 150h30"/></g>`;
+case"mask":return`<g fill="${ac}"><path d="M110 120 q-30 -40 -14 -80 q8 40 30 64Z"/><path d="M190 120 q30 -40 14 -80 q-8 40 -30 64Z"/><path d="M150 100 c-46 0 -58 40 -50 72 c8 30 30 46 50 46 s42 -16 50 -46 c8 -32 -4 -72 -50 -72Z"/></g><g fill="#050b1c"><ellipse cx="128" cy="160" rx="14" ry="22"/><ellipse cx="172" cy="160" rx="14" ry="22"/></g><g fill="#9fc3ff" opacity=".5"><circle cx="50" cy="240" r="3"/><circle cx="250" cy="60" r="2"/><circle cx="240" cy="230" r="3"/></g>`;
+case"ring":return`<circle cx="150" cy="150" r="80" fill="none" stroke="${ac}" stroke-width="12"/><circle cx="150" cy="150" r="60" fill="${ac}" opacity=".15"/><path d="M150 85 C120 120 190 130 150 165 C125 185 150 205 170 210 C130 215 110 180 135 155 C160 130 110 120 150 85Z" fill="${ac}"/>`;
+default:return"";
+}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function autoCover(a){
+const big=a.l1.length>8?(a.l1.length>10?30:36):46;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.c2}"/><stop offset="1" stop-color="${a.c1}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="${a.c1}" stop-opacity="0"/><stop offset="1" stop-color="${a.c1}"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><g transform="translate(0 30)">${motif(a.m,a.ac)}</g><rect width="300" height="400" fill="url(#f)"/><text x="150" y="${a.l2?328:350}" text-anchor="middle" font-family="Impact,'Arial Black',Arial,sans-serif" font-weight="900" font-size="${big}" fill="#fff" letter-spacing="1">${esc(a.l1)}</text>${a.l2?`<text x="150" y="360" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="${a.ac}" letter-spacing="2">${esc(a.l2)}</text>`:""}<rect x="10" y="10" width="280" height="380" rx="10" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/></svg>`;
+return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+games.forEach(g=>{g.auto=autoCover(g.art);g.img=g.capa||g.auto;});
+function coverImg(g,extra=""){return`<img src="${g.img}" alt="Capa de ${esc(g.name)}" ${extra} onerror="this.onerror=null;this.src=games[${games.indexOf(g)}].auto">`;}
+
+/* ---------- hero: leque de capas ---------- */
+(function(){
+const fan=document.getElementById("fan");
+const picks=[6,0,2,11,9];
+const pos=[[-128,8,-14],[-64,-6,-7],[0,-14,0],[64,-6,7],[128,8,14]];
+picks.forEach((gi,k)=>{
+const [x,y,r]=pos[k];
+const w=document.createElement("div");
+w.innerHTML=coverImg(games[gi]);
+const img=w.firstChild;
+img.style.setProperty("--t",`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${r}deg)`);
+img.style.zIndex=k===2?5:(k===1||k===3?4:3);
+img.style.animationDelay=(k*90)+"ms";
+fan.appendChild(img);
+});
+})();
+
+/* ---------- catálogo + tabela ---------- */
+const grid=document.getElementById("grid");
+const tbody=document.getElementById("tbody");
+const selected=new Set();
+function formatBRL(v){return"R$ "+v.toFixed(2).replace(".",",");}
+
+games.forEach((g,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.tabIndex=0;
+card.setAttribute("role","button");
+card.style.animationDelay=(i*40)+"ms";
+card.innerHTML=`<div class="cover">${coverImg(g,'loading="lazy"')}<span class="num">#${i+1}</span><span class="rate">⭐ ${g.rating}</span><div class="check"><span>✓</span></div></div><h4>${esc(g.name)}</h4><div class="meta"><span>💾 ${g.size}</span><span class="price">R$ 5,00</span></div><button class="btn btn-purple" tabindex="-1">＋ Adicionar</button>`;
+card.onclick=()=>toggle(i);
+card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(i);}};
+grid.appendChild(card);
+g.card=card;
+
+const tr=document.createElement("tr");
+tr.innerHTML=`<td class="c"><span class="box"></span></td><td class="n">${i+1}</td><td class="g">${coverImg(g,'loading="lazy"')}${esc(g.name)}</td><td>${g.size}</td><td>⭐ ${g.rating}</td><td class="p">R$ 5,00</td>`;
+tr.onclick=()=>toggle(i);
+tbody.appendChild(tr);
+g.row=tr;
+});
+
+function toggle(i){selected.has(i)?selected.delete(i):selected.add(i);update();}
+function update(){
+games.forEach((g,i)=>{
+const on=selected.has(i);
+g.card.classList.toggle("selected",on);
+g.card.setAttribute("aria-pressed",on);
+const b=g.card.querySelector(".btn");
+b.className="btn "+(on?"btn-gray":"btn-purple");
+b.textContent=on?"✓ Selecionado":"＋ Adicionar";
+g.row.classList.toggle("selected",on);
+g.row.querySelector(".box").textContent=on?"✓":"";
+});
+const n=selected.size;
+const badge=document.getElementById("countBadge");
+badge.textContent=n;
+badge.classList.remove("bump");void badge.offsetWidth;badge.classList.add("bump");
+document.getElementById("count").textContent=n===0?"Nenhum jogo selecionado":n===1?"1 jogo selecionado":n+" jogos selecionados";
+document.getElementById("total").textContent=formatBRL(n*PRICE);
+document.querySelectorAll(".combo").forEach(c=>c.classList.toggle("active",parseInt(c.dataset.qty)===n));
+}
+function selectAll(){games.forEach((_,i)=>selected.add(i));update();}
+function clearCart(){selected.clear();update();}
+document.querySelectorAll(".combo").forEach(c=>{c.onclick=()=>{const q=parseInt(c.dataset.qty);selected.clear();for(let i=0;i<q;i++)selected.add(i);update();document.getElementById("jogos").scrollIntoView({behavior:"smooth"});};});
+
+function sendWhats(){
+if(selected.size===0){alert("Selecione pelo menos 1 jogo");document.getElementById("jogos").scrollIntoView({behavior:"smooth"});return;}
+const lines=[...selected].sort((a,b)=>a-b).map(i=>`${i+1}. ${games[i].name} (${games[i].size}) - R$ 5,00`);
+const msg=`Olá! Quero fazer um pedido na FBZINX STORE:\n\n${lines.join("\n")}\n\nTotal: ${selected.size} ${selected.size===1?"jogo":"jogos"} = ${formatBRL(selected.size*PRICE)}`;
+window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+update();
+document.getElementById("countBadge").classList.remove("bump");
+</script>
+</body>
+</html>
