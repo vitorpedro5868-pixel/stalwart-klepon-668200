@@ -1,50 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101326">
-<title>Corrida Maluca — Desafio de Personagens</title>
+<title>Corrida Maluca — Arena dos Bichos</title>
 <style>
-:root{--bg:#101326;--panel:#1a1f39;--muted:#aeb5d1;--lime:#c6ff4d;--pink:#ff5e9c;--cyan:#5de1ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#303967 0,#101326 48%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:900px;margin:auto;padding:22px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:1000;letter-spacing:1px;font-size:19px}.logo span{color:var(--lime)}.pill{border:1px solid #454c70;background:#202744;padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
-.hero{text-align:center;padding:34px 0 20px}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(36px,8vw,64px);line-height:.98;margin:12px 0;text-transform:uppercase;font-weight:1000;letter-spacing:-2px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);margin:12px auto;max-width:540px}
-.card{background:linear-gradient(145deg,#202746,#171b31);border:1px solid #394265;border-radius:22px;padding:18px;box-shadow:0 18px 50px #05071266}.track-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800}.track{position:relative;overflow:hidden;border-radius:15px;background:repeating-linear-gradient(0deg,#333b54 0 42px,#3b4560 42px 84px);border:2px solid #68708c;padding:10px 12px}.lane{height:60px;display:flex;align-items:center;position:relative;border-bottom:2px dashed #ffffff35}.lane:last-child{border:0}.runner{font-size:34px;position:absolute;left:0;filter:drop-shadow(0 3px 2px #0008);transition:left .18s linear}.finish{position:absolute;right:14px;top:0;height:100%;width:13px;background:repeating-conic-gradient(#fff 0 25%,#171717 0 50%) 0/14px 14px;opacity:.95}
-.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.choice{border:1px solid #454c70;background:#202744;color:#fff;border-radius:15px;padding:12px 6px;cursor:pointer;text-align:center;font:inherit}.choice .emoji{display:block;font-size:32px;margin-bottom:5px}.choice small{color:var(--muted);font-size:11px}.choice.active{border:2px solid var(--lime);background:#303d35;box-shadow:0 0 0 2px #c6ff4d22}
-button.main{width:100%;border:0;border-radius:15px;padding:16px;background:var(--lime);color:#17200a;font-size:16px;font-weight:1000;letter-spacing:.5px;cursor:pointer;box-shadow:0 7px 0 #83b52a}button:disabled{opacity:.55;cursor:not-allowed}.result{text-align:center;min-height:54px;padding:14px;color:var(--lime);font-weight:900;font-size:18px}.below{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.mini h3{margin:0 0 8px;font-size:14px}.mini p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}.ranking{list-style:none;padding:0;margin:0;color:var(--muted);font-size:13px}.ranking li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12}.foot{text-align:center;color:#858eaf;font-size:11px;margin-top:24px;line-height:1.5}
-@media(max-width:520px){.choices{grid-template-columns:repeat(2,1fr)}.below{grid-template-columns:1fr}.wrap{padding:16px 12px 32px}.hero{padding-top:27px}}
-</style></head>
+:root{--bg:#0c1020;--panel:#171e35;--line:#354362;--muted:#aab5d0;--lime:#d2ff4b;--pink:#ff639d;--cyan:#5de1ff;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#354276 0,#12182c 42%,#090d19 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-weight:1000;letter-spacing:1px;font-size:19px}.logo span{color:var(--lime)}.pill{border:1px solid #465579;background:#202b48;padding:8px 12px;border-radius:99px;color:#d5def4;font-size:11px;font-weight:800}
+.hero{text-align:center;padding:25px 0 17px}.eyebrow{color:var(--lime);font-weight:900;letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(35px,8vw,62px);line-height:.95;margin:10px 0;text-transform:uppercase;font-weight:1000;letter-spacing:-2px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);margin:10px auto;max-width:600px;font-size:14px}
+.card{background:linear-gradient(145deg,#202b49,#151b30);border:1px solid var(--line);border-radius:21px;padding:16px;box-shadow:0 16px 45px #03061177}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-weight:900}.track{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(90deg,#39455d,#303b53);border:2px solid #697895;padding:9px 12px}.track:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 48px,#ffffff0c 49px 51px);pointer-events:none}.lane{height:57px;display:flex;align-items:center;position:relative;border-bottom:2px dashed #ffffff30}.lane:last-child{border:0}.runner{font-size:32px;position:absolute;left:0;z-index:2;filter:drop-shadow(0 3px 2px #0009);transition:filter .12s}.runner.boost{filter:drop-shadow(0 0 10px var(--gold))}.finish{position:absolute;right:12px;top:0;height:100%;width:13px;z-index:1;background:repeating-conic-gradient(#fff 0 25%,#171717 0 50%) 0/14px 14px}.track-label{font-size:11px;color:#dce6ff;margin-top:9px;display:flex;justify-content:space-between}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.choice{border:1px solid #4a5878;background:#202b48;color:#fff;border-radius:15px;padding:10px 5px;cursor:pointer;text-align:center;font:inherit}.choice .emoji{display:block;font-size:31px;margin-bottom:3px}.choice b{font-size:13px}.choice small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.choice.active{border:2px solid var(--lime);background:#34422e;box-shadow:0 0 0 2px #c6ff4d22}.choice:disabled{opacity:.6}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.info{background:#10182b;border:1px solid #34415f;border-radius:13px;padding:10px 12px}.info small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}.info strong{font-size:14px}
+button.main,button.boost,button.secondary{border:0;border-radius:14px;padding:14px;font-weight:1000;cursor:pointer;font:inherit;font-weight:1000}button.main{width:100%;background:var(--lime);color:#17200a;font-size:16px;letter-spacing:.5px;box-shadow:0 6px 0 #83b52a}button.boost{width:100%;background:linear-gradient(90deg,#ffbd4a,#ff7b58);color:#311607;margin-top:9px}button.secondary{background:#293653;color:#fff;border:1px solid #526284;padding:9px 12px;font-size:12px}button:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center;min-height:52px;padding:12px 5px;color:var(--lime);font-weight:950;font-size:17px}.meter{height:10px;border-radius:99px;background:#0b1222;border:1px solid #465475;overflow:hidden;margin-top:6px}.meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffdf65,#ff6d5d);transition:width .1s}.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.mini h3{margin:0 0 9px;font-size:13px}.mini p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}.history{list-style:none;padding:0;margin:0;color:var(--muted);font-size:12px}.history li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#35415f;color:#eaf1ff;font-size:10px;font-weight:800}.missions{display:grid;gap:8px}.mission{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#d9e2f8;font-size:12px;padding:8px 10px;background:#111a2d;border-radius:11px}.mission.done{border:1px solid #91c83b}.foot{text-align:center;color:#8793b4;font-size:10px;margin-top:20px;line-height:1.5}
+@media(max-width:560px){.choices{grid-template-columns:repeat(2,1fr)}.below{grid-template-columns:1fr}.wrap{padding:14px 10px 30px}.hero{padding-top:23px}.card{padding:13px}.lane{height:53px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
 <body><main class="wrap">
-<header class="top"><div class="logo">🏁 CORRIDA <span>MALUCA</span></div><div class="pill">JOGO GRÁTIS · BETA</div></header>
-<section class="hero"><div class="eyebrow">ESCOLHA SEU CAMPEÃO</div><h1>Preparar…<br><em>acelerar!</em></h1><p>Escolha um personagem e descubra quem cruza a linha de chegada. Cada corrida é uma surpresa!</p></section>
+<header class="top"><div class="logo">🏁 CORRIDA <span>MALUCA</span></div><div class="pill">ARENA DOS BICHOS · GRÁTIS</div></header>
+<section class="hero"><div class="eyebrow">🔥 A DISPUTA COMEÇA AGORA</div><h1>Escolha sua fera.<br><em>Vença a pista!</em></h1><p>Habilidades especiais, pistas surpresa, obstáculos e ultrapassagens. Aqui cada corrida conta uma história!</p></section>
 <section class="card">
-<div class="track-title"><span>🏆 PISTA MALUCA</span><span id="round">CORRIDA #1</span></div>
-<div class="track" id="track">
-<div class="finish"></div>
-<div class="lane"><span class="runner" id="r0">🦊</span></div>
-<div class="lane"><span class="runner" id="r1">🐸</span></div>
-<div class="lane"><span class="runner" id="r2">🐼</span></div>
-<div class="lane"><span class="runner" id="r3">🐯</span></div>
-</div>
-<div class="choices" id="choices">
-<button class="choice active" data-i="0"><span class="emoji">🦊</span>Raposa<br><small>Veloz</small></button>
-<button class="choice" data-i="1"><span class="emoji">🐸</span>Sapo<br><small>Saltador</small></button>
-<button class="choice" data-i="2"><span class="emoji">🐼</span>Panda<br><small>Forte</small></button>
-<button class="choice" data-i="3"><span class="emoji">🐯</span>Tigre<br><small>Valente</small></button>
-</div>
-<button class="main" id="go">🏁 COMEÇAR CORRIDA</button><div class="result" id="result">Escolha seu personagem e boa sorte!</div>
+ <div class="section-title"><span>🏟️ <span id="trackName">PISTA SELVAGEM</span></span><span class="tag" id="round">CORRIDA #1</span></div>
+ <div class="track" id="track">
+  <div class="finish"></div>
+  <div class="lane"><span class="runner" id="r0">🦊</span></div><div class="lane"><span class="runner" id="r1">🐸</span></div><div class="lane"><span class="runner" id="r2">🐼</span></div><div class="lane"><span class="runner" id="r3">🐯</span></div>
+ </div>
+ <div class="track-label"><span>🚦 LARGADA</span><span>🏁 CHEGADA</span></div>
+ <div class="choices" id="choices">
+  <button class="choice active" data-i="0"><span class="emoji">🦊</span><b>RAPOSA</b><small>⚡ Arrancada rápida</small></button>
+  <button class="choice" data-i="1"><span class="emoji">🐸</span><b>SAPO</b><small>🦘 Salto sobre obstáculos</small></button>
+  <button class="choice" data-i="2"><span class="emoji">🐼</span><b>PANDA</b><small>🛡️ Resiste às pancadas</small></button>
+  <button class="choice" data-i="3"><span class="emoji">🐯</span><b>TIGRE</b><small>🔥 Turbo na reta final</small></button>
+ </div>
+ <div class="info-row"><div class="info"><small>SUA FERA</small><strong id="selectedInfo">🦊 Raposa · Arrancada</strong></div><div class="info"><small>CONDIÇÃO DA PISTA</small><strong id="weather">🌤️ Clima perfeito</strong></div></div>
+ <button class="main" id="go">🚦 INICIAR CORRIDA</button>
+ <button class="boost" id="boost" disabled>⚡ ATIVAR TURBO (toque na hora certa!)</button>
+ <div class="meter"><span id="meterFill"></span></div>
+ <div class="result" id="result" aria-live="polite">Escolha sua fera e prepare-se!</div>
 </section>
 <div class="below">
-<section class="card mini"><h3>⭐ SEU DESEMPENHO</h3><p id="stats">Corridas jogadas: 0<br>Vitórias: 0<br>Moedas virtuais: 100</p></section>
-<section class="card mini"><h3>📋 ÚLTIMOS RESULTADOS</h3><ol class="ranking" id="history"><li>Nenhuma corrida ainda</li></ol></section>
+ <section class="card mini"><h3>⭐ SEU PERFIL</h3><p id="stats">Corridas: 0<br>Vitórias: 0<br>Moedas de jogo: 0<br>Melhor sequência: 0</p></section>
+ <section class="card mini"><h3>🏆 ÚLTIMAS CORRIDAS</h3><ol class="history" id="history"><li><span>Entre na pista!</span><span>🏁</span></li></ol></section>
+ <section class="card mini"><h3>🎯 DESAFIOS</h3><div class="missions" id="missions"></div></section>
+ <section class="card mini"><h3>🧠 COMO JOGAR</h3><p>Escolha um animal, aperte iniciar e fique de olho no medidor. Toque no TURBO quando a barra estiver na faixa dourada. Cada animal tem uma habilidade própria. Ganhe corridas para juntar moedas virtuais e bater seus recordes!</p></section>
 </div>
-<p class="foot">Protótipo gratuito de entretenimento. As moedas são apenas virtuais: não têm valor monetário, não podem ser compradas, sacadas ou trocadas por prêmios. Nenhuma aposta com dinheiro real.</p>
+<p class="foot">Jogo gratuito de entretenimento. Moedas e pontos são apenas virtuais, sem valor em dinheiro, sem depósitos, saques, apostas ou prêmios em dinheiro.</p>
 </main>
 <script>
-const names=['Raposa','Sapo','Panda','Tigre'], emojis=['🦊','🐸','🐼','🐯'];let selected=0,round=1,playing=false,wins=0,played=0,coins=100,history=[];
-const choices=[...document.querySelectorAll('.choice')],runners=emojis.map((_,i)=>document.getElementById('r'+i)),go=document.getElementById('go');
-choices.forEach(b=>b.addEventListener('click',()=>{if(playing)return;selected=+b.dataset.i;choices.forEach(x=>x.classList.toggle('active',x===b));document.getElementById('result').textContent='Você escolheu '+names[selected]+'!'}));
-function race(){if(playing)return;playing=true;go.disabled=true;choices.forEach(b=>b.disabled=true);document.getElementById('result').textContent='VALENDO! 🏁';runners.forEach(r=>r.style.left='0%');
-let progress=[0,0,0,0],winner=null;const timer=setInterval(()=>{progress=progress.map((p,i)=>Math.min(100,p+Math.random()*9+2));progress.forEach((p,i)=>runners[i].style.left=Math.min(86,p*.86)+'%');let finished=progress.findIndex(p=>p>=100);if(finished!==-1){winner=finished;clearInterval(timer);played++;if(winner===selected){wins++;coins+=10;document.getElementById('result').textContent='🎉 VOCÊ VENCEU! +10 moedas virtuais';}else{document.getElementById('result').textContent='🏁 '+names[winner]+' venceu! Tente outra vez.';}history.unshift(names[winner]+' venceu');history=history.slice(0,4);document.getElementById('history').innerHTML=history.map((x,i)=>'<li><span>'+(i+1)+'. '+x+'</span><span>🏆</span></li>').join('');document.getElementById('stats').innerHTML='Corridas jogadas: '+played+'<br>Vitórias: '+wins+'<br>Moedas virtuais: '+coins;round++;document.getElementById('round').textContent='CORRIDA #'+round;playing=false;go.disabled=false;choices.forEach(b=>b.disabled=false);}},180)}
-go.addEventListener('click',race);
+const names=['Raposa','Sapo','Panda','Tigre'],emojis=['🦊','🐸','🐼','🐯'],skills=['Arrancada','Salto','Resistência','Turbo final'];
+const tracks=[{name:'PISTA SELVAGEM',weather:'🌤️ Clima perfeito',mud:0,wind:0},{name:'PÂNTANO ESCORREGADIO',weather:'🌧️ Chuva e lama',mud:1,wind:0},{name:'DESERTO QUENTE',weather:'🌵 Calor intenso',mud:0,wind:1},{name:'TRILHA DA FLORESTA',weather:'🌲 Rajadas de vento',mud:0,wind:1}];
+let selected=0,round=1,playing=false,played=0,wins=0,coins=0,streak=0,bestStreak=0,history=[],tick=0,timer=null,boostUsed=false,boostMeter=0,boostWindow=false,raceProgress=[0,0,0,0],raceSpeeds=[0,0,0,0],currentTrack=tracks[0];
+const $=id=>document.getElementById(id),choices=[...document.querySelectorAll('.choice')],runners=emojis.map((_,i)=>$('r'+i)),go=$('go'),boost=$('boost');
+function load(){try{const s=JSON.parse(localStorage.getItem('cm_profile')||'{}');played=s.played||0;wins=s.wins||0;coins=s.coins||0;bestStreak=s.bestStreak||0;history=Array.isArray(s.history)?s.history:[]}catch(e){}}
+function save(){localStorage.setItem('cm_profile',JSON.stringify({played,wins,coins,bestStreak,history:history.slice(0,5)}))}
+function render(){ $('stats').innerHTML='Corridas: '+played+'<br>Vitórias: '+wins+'<br>Moedas de jogo: '+coins+'<br>Melhor sequência: '+bestStreak;$('history').innerHTML=history.length?history.map((h,i)=>'<li><span>'+(i+1)+'. '+h.text+'</span><b>'+(h.win?'🏆':'🏁')+'</b></li>').join(''):'<li><span>Entre na pista!</span><span>🏁</span></li>';let m=[{t:'Primeira vitória',d:wins>=1},{t:'3 vitórias no total',d:wins>=3},{t:'Jogue 5 corridas',d:played>=5},{t:'Vitórias seguidas: 2',d:bestStreak>=2}];$('missions').innerHTML=m.map(x=>'<div class="mission '+(x.d?'done':'')+'"><span>'+(x.d?'✅':'🎯')+' '+x.t+'</span><b>'+(x.d?'FEITO':'EM ABERTO')+'</b></div>').join('')}
+function choose(i){if(playing)return;selected=i;choices.forEach((b,j)=>b.classList.toggle('active',i===j));$('selectedInfo').textContent=emojis[i]+' '+names[i]+' · '+skills[i]}
+choices.forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
+function resetTrack(){raceProgress=[0,0,0,0];runners.forEach((r,i)=>{r.style.left='0%';r.classList.remove('boost')});$('meterFill').style.width='0%'}
+function start(){if(playing)return;playing=true;tick=0;boostUsed=false;boostMeter=0;boostWindow=false;resetTrack();currentTrack=tracks[Math.floor(Math.random()*tracks.length)];$('trackName').textContent=currentTrack.name;$('weather').textContent=currentTrack.weather;$('result').textContent='';go.disabled=true;choices.forEach(b=>b.disabled=true);boost.disabled=false;
+$('result').textContent='3... 2... 1... VAI! 🚦';let base=[1.03,0.98,0.96,1.00];raceSpeeds=base.map((v,i)=>v+(Math.random()*.18)+(i===selected?.025:0));if(currentTrack.mud){raceSpeeds[1]+=.08;raceSpeeds[0]-=.04}if(currentTrack.wind){raceSpeeds[2]+=.04;raceSpeeds[3]+=.02}
+timer=setInterval(step,115)}
+function step(){tick++;let phase=tick%34;boostMeter=(phase/34)*100;$('meterFill').style.width=boostMeter+'%';boostWindow=phase>=13&&phase<=20;boost.style.filter=boostWindow?'brightness(1.2)':'none';if(tick%30===0){let event=['💨 Rajada de vento!','🪨 Pedras na pista!','✨ Trecho de velocidade!','🌿 Atalho encontrado!'][Math.floor(Math.random()*4)];$('result').textContent=event}
+raceProgress=raceProgress.map((p,i)=>{let pace=raceSpeeds[i]+(Math.random()*.34-.13);if(i===1&&tick%21<3)pace+=.25;if(i===2&&p>35)pace+=.09;if(i===3&&p>58)pace+=.23;if(currentTrack.mud&&i===0)pace-=.10;if(i===selected&&boostUsed&&tick<tick+1)pace+=0;return Math.min(100,p+pace)});
+raceProgress.forEach((p,i)=>{runners[i].style.left=Math.min(86,p*.86)+'%'});let finished=raceProgress.findIndex(p=>p>=100);if(finished!==-1)finish(finished)}
+boost.addEventListener('click',()=>{if(!playing||boostUsed)return;boostUsed=true;boost.disabled=true;if(boostWindow){raceProgress[selected]=Math.min(97,raceProgress[selected]+13);runners[selected].classList.add('boost');$('result').textContent='PERFEITO! TURBO ATIVADO! ⚡';}else{raceProgress[selected]=Math.min(97,raceProgress[selected]+4);$('result').textContent='Turbo fora do tempo! Ainda ganhou um empurrãozinho.'}});
+function finish(winner){clearInterval(timer);playing=false;played++;let won=winner===selected;if(won){wins++;streak++;bestStreak=Math.max(bestStreak,streak);coins+=20;$('result').textContent='🏆 '+names[winner].toUpperCase()+' VENCEU! VOCÊ É O CAMPEÃO! +20 moedas';}else{streak=0;$('result').textContent='🏁 '+names[winner]+' levou essa! Na próxima você busca a vitória.'}
+history.unshift({text:names[winner]+' venceu',win:won});history=history.slice(0,5);round++;$('round').textContent='CORRIDA #'+round;boost.disabled=true;boost.style.filter='none';go.disabled=false;choices.forEach(b=>b.disabled=false);save();render()}
+go.addEventListener('click',start);load();render();choose(0);
 </script></body></html>
