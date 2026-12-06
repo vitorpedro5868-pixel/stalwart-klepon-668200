@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>Corrida Maluca — Desafio de Personagens</title>
+<style>
+:root{--bg:#101326;--panel:#1a1f39;--muted:#aeb5d1;--lime:#c6ff4d;--pink:#ff5e9c;--cyan:#5de1ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#303967 0,#101326 48%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:1000;letter-spacing:1px;font-size:19px}.logo span{color:var(--lime)}.pill{border:1px solid #454c70;background:#202744;padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:34px 0 20px}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:3px;font-size:11px}.hero h1{font-size:clamp(36px,8vw,64px);line-height:.98;margin:12px 0;text-transform:uppercase;font-weight:1000;letter-spacing:-2px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);margin:12px auto;max-width:540px}
+.card{background:linear-gradient(145deg,#202746,#171b31);border:1px solid #394265;border-radius:22px;padding:18px;box-shadow:0 18px 50px #05071266}.track-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800}.track{position:relative;overflow:hidden;border-radius:15px;background:repeating-linear-gradient(0deg,#333b54 0 42px,#3b4560 42px 84px);border:2px solid #68708c;padding:10px 12px}.lane{height:60px;display:flex;align-items:center;position:relative;border-bottom:2px dashed #ffffff35}.lane:last-child{border:0}.runner{font-size:34px;position:absolute;left:0;filter:drop-shadow(0 3px 2px #0008);transition:left .18s linear}.finish{position:absolute;right:14px;top:0;height:100%;width:13px;background:repeating-conic-gradient(#fff 0 25%,#171717 0 50%) 0/14px 14px;opacity:.95}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.choice{border:1px solid #454c70;background:#202744;color:#fff;border-radius:15px;padding:12px 6px;cursor:pointer;text-align:center;font:inherit}.choice .emoji{display:block;font-size:32px;margin-bottom:5px}.choice small{color:var(--muted);font-size:11px}.choice.active{border:2px solid var(--lime);background:#303d35;box-shadow:0 0 0 2px #c6ff4d22}
+button.main{width:100%;border:0;border-radius:15px;padding:16px;background:var(--lime);color:#17200a;font-size:16px;font-weight:1000;letter-spacing:.5px;cursor:pointer;box-shadow:0 7px 0 #83b52a}button:disabled{opacity:.55;cursor:not-allowed}.result{text-align:center;min-height:54px;padding:14px;color:var(--lime);font-weight:900;font-size:18px}.below{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.mini h3{margin:0 0 8px;font-size:14px}.mini p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}.ranking{list-style:none;padding:0;margin:0;color:var(--muted);font-size:13px}.ranking li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12}.foot{text-align:center;color:#858eaf;font-size:11px;margin-top:24px;line-height:1.5}
+@media(max-width:520px){.choices{grid-template-columns:repeat(2,1fr)}.below{grid-template-columns:1fr}.wrap{padding:16px 12px 32px}.hero{padding-top:27px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">🏁 CORRIDA <span>MALUCA</span></div><div class="pill">JOGO GRÁTIS · BETA</div></header>
+<section class="hero"><div class="eyebrow">ESCOLHA SEU CAMPEÃO</div><h1>Preparar…<br><em>acelerar!</em></h1><p>Escolha um personagem e descubra quem cruza a linha de chegada. Cada corrida é uma surpresa!</p></section>
+<section class="card">
+<div class="track-title"><span>🏆 PISTA MALUCA</span><span id="round">CORRIDA #1</span></div>
+<div class="track" id="track">
+<div class="finish"></div>
+<div class="lane"><span class="runner" id="r0">🦊</span></div>
+<div class="lane"><span class="runner" id="r1">🐸</span></div>
+<div class="lane"><span class="runner" id="r2">🐼</span></div>
+<div class="lane"><span class="runner" id="r3">🐯</span></div>
+</div>
+<div class="choices" id="choices">
+<button class="choice active" data-i="0"><span class="emoji">🦊</span>Raposa<br><small>Veloz</small></button>
+<button class="choice" data-i="1"><span class="emoji">🐸</span>Sapo<br><small>Saltador</small></button>
+<button class="choice" data-i="2"><span class="emoji">🐼</span>Panda<br><small>Forte</small></button>
+<button class="choice" data-i="3"><span class="emoji">🐯</span>Tigre<br><small>Valente</small></button>
+</div>
+<button class="main" id="go">🏁 COMEÇAR CORRIDA</button><div class="result" id="result">Escolha seu personagem e boa sorte!</div>
+</section>
+<div class="below">
+<section class="card mini"><h3>⭐ SEU DESEMPENHO</h3><p id="stats">Corridas jogadas: 0<br>Vitórias: 0<br>Moedas virtuais: 100</p></section>
+<section class="card mini"><h3>📋 ÚLTIMOS RESULTADOS</h3><ol class="ranking" id="history"><li>Nenhuma corrida ainda</li></ol></section>
+</div>
+<p class="foot">Protótipo gratuito de entretenimento. As moedas são apenas virtuais: não têm valor monetário, não podem ser compradas, sacadas ou trocadas por prêmios. Nenhuma aposta com dinheiro real.</p>
+</main>
+<script>
+const names=['Raposa','Sapo','Panda','Tigre'], emojis=['🦊','🐸','🐼','🐯'];let selected=0,round=1,playing=false,wins=0,played=0,coins=100,history=[];
+const choices=[...document.querySelectorAll('.choice')],runners=emojis.map((_,i)=>document.getElementById('r'+i)),go=document.getElementById('go');
+choices.forEach(b=>b.addEventListener('click',()=>{if(playing)return;selected=+b.dataset.i;choices.forEach(x=>x.classList.toggle('active',x===b));document.getElementById('result').textContent='Você escolheu '+names[selected]+'!'}));
+function race(){if(playing)return;playing=true;go.disabled=true;choices.forEach(b=>b.disabled=true);document.getElementById('result').textContent='VALENDO! 🏁';runners.forEach(r=>r.style.left='0%');
+let progress=[0,0,0,0],winner=null;const timer=setInterval(()=>{progress=progress.map((p,i)=>Math.min(100,p+Math.random()*9+2));progress.forEach((p,i)=>runners[i].style.left=Math.min(86,p*.86)+'%');let finished=progress.findIndex(p=>p>=100);if(finished!==-1){winner=finished;clearInterval(timer);played++;if(winner===selected){wins++;coins+=10;document.getElementById('result').textContent='🎉 VOCÊ VENCEU! +10 moedas virtuais';}else{document.getElementById('result').textContent='🏁 '+names[winner]+' venceu! Tente outra vez.';}history.unshift(names[winner]+' venceu');history=history.slice(0,4);document.getElementById('history').innerHTML=history.map((x,i)=>'<li><span>'+(i+1)+'. '+x+'</span><span>🏆</span></li>').join('');document.getElementById('stats').innerHTML='Corridas jogadas: '+played+'<br>Vitórias: '+wins+'<br>Moedas virtuais: '+coins;round++;document.getElementById('round').textContent='CORRIDA #'+round;playing=false;go.disabled=false;choices.forEach(b=>b.disabled=false);}},180)}
+go.addEventListener('click',race);
+</script></body></html>
