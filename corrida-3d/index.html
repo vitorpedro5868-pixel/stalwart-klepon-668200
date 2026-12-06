@@ -65,9 +65,9 @@ bindHold('#left',-1);bindHold('#right',1);addEventListener('keydown',e=>{if(e.ke
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
 if(running){elapsed+=dt;const player=racers[0];player.angle+=dt*(player.speed+(boost>0?.35:0)+steer*.13);player.progress+=dt*(player.speed+(boost>0?.35:0));player.angle+=steer*dt*.045;boost=Math.max(0,boost-dt);placeRacer(player,player.angle);
 for(let i=1;i<racers.length;i++){let r=racers[i];r.angle+=dt*r.speed; r.progress+=dt*r.speed;placeRacer(r,r.angle)}
-const lap=Math.min(3,Math.floor(player.progress/ (Math.PI*2*19/ (player.speed*1.0)))+1);document.querySelector('#lap').textContent='VOLTA '+Math.min(3,Math.floor(player.progress/17)+1)+'/3';
+document.querySelector('#lap').textContent='VOLTA '+Math.min(3,Math.floor(player.progress/(Math.PI*2))+1)+'/3';
 const sorted=[...racers].sort((a,b)=>b.progress-a.progress);document.querySelector('#place').textContent='POSIÇÃO '+(sorted.indexOf(player)+1)+'/4';
-if(player.progress>52&&!finish){finish=true;running=false;document.querySelector('#message').textContent='🏆 Corrida concluída! Você terminou em '+(sorted.indexOf(player)+1)+'º lugar.';document.querySelector('#start').textContent='CORRER DE NOVO';panel.style.display='grid';panel.querySelector('h1').textContent='🏆 FIM DE CORRIDA!';panel.querySelector('p').textContent='Sua fera completou a pista. Quer tentar novamente?';}
+if(player.progress>Math.PI*6&&!finish){finish=true;running=false;document.querySelector('#message').textContent='🏆 Corrida concluída! Você terminou em '+(sorted.indexOf(player)+1)+'º lugar.';document.querySelector('#start').textContent='CORRER DE NOVO';panel.style.display='grid';panel.querySelector('h1').textContent='🏆 FIM DE CORRIDA!';panel.querySelector('p').textContent='Sua fera completou a pista. Quer tentar novamente?';}
 }
 const p=racers[0].mesh.position;const target=new THREE.Vector3(p.x+Math.sin(racers[0].angle)*8,7,p.z+Math.cos(racers[0].angle)*8);camera.position.lerp(target,.08);camera.lookAt(p.x,1,p.z);renderer.render(scene,camera)}
 requestAnimationFrame(animate);
